@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اطلاعات پرداخت</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101820;
+            font-family: Tahoma, sans-serif;
+            color: white;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 380px;
+            padding: 35px 25px;
+            background: #1c2b36;
+            border: 1px solid #344956;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px #0005;
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #aab8c2;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .card-number {
+            margin: 25px 0 15px;
+            padding: 18px 10px;
+            background: #101820;
+            border: 1px solid #405563;
+            border-radius: 12px;
+            font-size: 19px;
+            direction: ltr;
+            letter-spacing: 1px;
+        }
+
+        .owner {
+            margin-bottom: 22px;
+            color: #65d9b8;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #39a88e;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #27836e;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #65d9b8;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #81919b;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="icon">💳</div>
+
+        <h2>اطلاعات پرداخت</h2>
+
+        <p>
+            برای واریز وجه، از شماره کارت زیر استفاده کنید.
+        </p>
+
+        <div class="card-number">
+            6219-8614-4434-0649
+        </div>
+
+        <div class="owner">
+            به نام: مبینا نجاری
+        </div>
+
+        <button onclick="copyCard()">
+            کپی شماره کارت
+        </button>
+
+        <div id="message"></div>
+
+        <div class="footer">
+            با تشکر از اعتماد شما ❤️
+        </div>
+
+    </div>
+
+    <script>
+
+        const cardNumber = "6219861444340649";
+
+        function copyCard() {
+
+            navigator.clipboard.writeText(cardNumber)
+                .then(() => {
+
+                    document.getElementById("message").innerText =
+                        "شماره کارت کپی شد ✓";
+
+                })
+                .catch(() => {
+
+                    document.getElementById("message").innerText =
+                        "امکان کپی خودکار وجود ندارد.";
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
